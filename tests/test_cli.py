@@ -86,8 +86,8 @@ def test_every_argument_has_help(path: tuple[str, ...]) -> None:
 def test_a_literal_per_cent_sign_would_be_caught() -> None:
     """The sweep above is only a guard if a bad string really fails it."""
     broken = argparse.ArgumentParser(prog="broken")
-    broken.add_argument("--cash", help="20% in cash")
-    with pytest.raises(TypeError):
+    with pytest.raises((TypeError, ValueError)):
+        broken.add_argument("--cash", help="20% in cash")
         broken.format_help()
 
 
