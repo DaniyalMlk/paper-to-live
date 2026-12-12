@@ -325,9 +325,13 @@ the short names belong to unrelated projects:
 | `tenor-curves` | `tenor` |
 
 CI does not install them that way. It builds each from its default branch at
-job time with no cache, because this repository exists to show that the four
-fit together, and a released wheel would hide the day they stop fitting by
-pinning them to the last version that worked.
+job time with no cache and installs those wheels before anything else, because
+this repository exists to show that the four fit together, and a released wheel
+would hide the day they stop fitting by pinning them to the last version that
+worked. Installing them is the part that matters: each main still carries the
+released version number, and a wheel that is only offered loses that tie to the
+index's copy, which is how CI came to run on the released wheels for a while
+after the first releases without anything failing.
 
 **The release workflow refuses to publish something nobody can install.** Its
 first job asks the index whether every declared requirement resolves, with no
